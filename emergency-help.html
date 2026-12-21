@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberShield | Emergency Help</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .emergency-container {
+            padding: 45px 8%;
+            min-height: 80vh;
+        }
+
+        .emergency-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .emergency-heading h1 {
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .emergency-heading p {
+            color: #afc0d5;
+            line-height: 1.8;
+        }
+
+        .alert-card {
+            max-width: 900px;
+            margin: 0 auto 25px;
+            padding: 22px;
+            background: #301c2b;
+            border: 1px solid #b85b6a;
+            border-radius: 12px;
+            line-height: 1.8;
+        }
+
+        .alert-card h2 { color: #ff9ca8; margin-bottom: 10px; }
+
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .help-card {
+            background: #101e32;
+            border: 1px solid #31577d;
+            padding: 25px;
+            border-radius: 14px;
+        }
+
+        .help-card h2 {
+            color: #49baff;
+            margin-bottom: 12px;
+            font-size: 21px;
+        }
+
+        .help-card p, .help-card li {
+            color: #c3d3e5;
+            line-height: 1.8;
+        }
+
+        .help-card ul { padding-left: 20px; }
+
+        .action-link, .language-button, .audio-button {
+            display: inline-block;
+            margin: 8px 5px;
+            padding: 11px 17px;
+            background: #1689df;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .checklist-card {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 25px;
+            background: #101e32;
+            border: 1px solid #31577d;
+            border-radius: 14px;
+        }
+
+        .checklist-card h2 { color: #49baff; margin-bottom: 15px; }
+
+        .check-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            padding: 12px 0;
+            color: #d5e3f2;
+            border-bottom: 1px solid #263e5c;
+            line-height: 1.6;
+        }
+
+        .check-item input {
+            margin-top: 5px;
+            accent-color: #1689df;
+            width: 18px;
+            height: 18px;
+        }
+
+        .help-note {
+            max-width: 900px;
+            margin: 25px auto;
+            padding: 20px;
+            border: 1px solid #31577d;
+            border-radius: 12px;
+            color: #c3d3e5;
+            line-height: 1.8;
+        }
+
+        .audio-area { text-align: center; margin: 15px 0 25px; }
+
+        @media(max-width: 650px) {
+            .help-grid { grid-template-columns: 1fr; }
+            .emergency-heading h1 { font-size: 28px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">🛡️ Cyber<span>Shield</span></div>
+
+    <nav>
+        <a href="../index.html" id="navHome">Home</a>
+        <a href="threat-detection.html" id="navThreat">Threat Detection</a>
+        <a href="dashboard.html" id="navDashboard">Dashboard</a>
+        <button class="language-button" id="languageButton">ಕನ್ನಡ</button>
+    </nav>
+</header>
+
+<main class="emergency-container">
+
+    <section class="emergency-heading">
+        <p class="tagline" id="tagline">ACT QUICKLY • STAY CALM • GET HELP</p>
+        <h1 id="mainHeading">🚨 Cyber Fraud Emergency Help</h1>
+        <p id="intro">If you have lost money or shared sensitive information because of an online scam, follow these safety steps.</p>
+    </section>
+
+    <div class="audio-area">
+        <button class="audio-button" id="audioButton">🔊 Listen to Emergency Instructions</button>
+        <p id="audioMessage"></p>
+    </div>
+
+    <section class="alert-card">
+        <h2 id="alertHeading">⚠️ Important: Act immediately</h2>
+        <p id="alertText">
+            If money has been lost through an online financial fraud in India,
+            call the national cybercrime helpline <strong>1930</strong> as soon as possible.
+            Also report the incident through the official National Cyber Crime Reporting Portal.
+        </p>
+        <a class="action-link" href="tel:1930" id="callButton">Call 1930</a>
+        <a class="action-link" href="https://cybercrime.gov.in/"
+           target="_blank" rel="noopener noreferrer" id="reportButton">Report Cyber Crime</a>
+    </section>
+
+    <section class="help-grid">
+
+        <div class="help-card">
+            <h2 id="bankHeading">1. Contact Your Bank</h2>
+            <p id="bankIntro">If money was transferred without your permission:</p>
+            <ul>
+                <li id="bank1">Call your bank using its official number.</li>
+                <li id="bank2">Report the unauthorised transaction.</li>
+                <li id="bank3">Ask the bank to block or secure affected services.</li>
+                <li id="bank4">Request a complaint or reference number.</li>
+            </ul>
+        </div>
+
+        <div class="help-card">
+            <h2 id="accountHeading">2. Secure Your Accounts</h2>
+            <ul>
+                <li id="account1">Change compromised passwords using a trusted device.</li>
+                <li id="account2">Contact your mobile operator if your SIM stops working unexpectedly.</li>
+                <li id="account3">Remove suspicious apps and revoke unknown access.</li>
+                <li id="account4">Enable two-factor authentication where available.</li>
+            </ul>
+        </div>
+
+        <div class="help-card">
+            <h2 id="evidenceHeading">3. Preserve Evidence</h2>
+            <ul>
+                <li id="evidence1">Save screenshots of messages and conversations.</li>
+                <li id="evidence2">Keep transaction IDs and payment details.</li>
+                <li id="evidence3">Save suspicious phone numbers, email addresses and links.</li>
+                <li id="evidence4">Record complaint reference numbers.</li>
+            </ul>
+        </div>
+
+        <div class="help-card">
+            <h2 id="lossHeading">4. Avoid Further Loss</h2>
+            <ul>
+                <li id="loss1">Do not pay anyone promising guaranteed recovery of money.</li>
+                <li id="loss2">Never share OTPs, UPI PINs or passwords.</li>
+                <li id="loss3">Do not install unknown APK files.</li>
+                <li id="loss4">Do not give strangers screen-sharing or remote access.</li>
+            </ul>
+        </div>
+
+    </section>
+
+    <section class="checklist-card">
+        <h2 id="checklistHeading">✅ My Emergency Action Checklist</h2>
+        <p id="checklistIntro" style="color:#afc0d5; margin-bottom:15px;">Tick each action after completing it.</p>
+
+        <label class="check-item">
+            <input type="checkbox">
+            <span id="check1">I contacted my bank through an official channel.</span>
+        </label>
+
+        <label class="check-item">
+            <input type="checkbox">
+            <span id="check2">I called 1930 if I experienced financial cyber fraud.</span>
+        </label>
+
+        <label class="check-item">
+            <input type="checkbox">
+            <span id="check3">I submitted a report on the official cybercrime portal.</span>
+        </label>
+
+        <label class="check-item">
+            <input type="checkbox">
+            <span id="check4">I saved screenshots and transaction evidence.</span>
+        </label>
+
+        <label class="check-item">
+            <input type="checkbox">
+            <span id="check5">I secured my affected accounts and devices.</span>
+        </label>
+    </section>
+
+    <section class="help-note" id="helpNote">
+        <strong>Remember:</strong> Reporting quickly can help authorities and banks take action,
+        but recovery of money is not guaranteed. If you are in immediate physical danger,
+        contact local emergency services. Use only official government and bank channels.
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-logo">🛡️ CyberShield</div>
+    <p id="footerText">Building a safer digital world, one click at a time.</p>
+    <p class="copyright" id="copyright">© 2026 CyberShield. All Rights Reserved.</p>
+</footer>
+
+<script src="../modules/emergencyGuide.js"></script>
+
+</body>
+</html>

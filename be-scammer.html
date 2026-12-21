@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield | Be the Scammer</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .game-container {
+            padding: 45px 8%;
+            min-height: 80vh;
+        }
+
+        .game-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .game-heading h1 {
+            font-size: 35px;
+            margin: 12px 0;
+        }
+
+        .game-heading p {
+            color: #afc0d5;
+            line-height: 1.7;
+        }
+
+        .challenge-card {
+            max-width: 800px;
+            margin: auto;
+            padding: 28px;
+            background: #101e32;
+            border: 1px solid #31577d;
+            border-radius: 15px;
+        }
+
+        .challenge-card h2 {
+            color: #49baff;
+            margin-bottom: 18px;
+        }
+
+        .fake-message {
+            padding: 22px;
+            background: #080f20;
+            border: 1px solid #31577d;
+            border-radius: 12px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            color: white;
+        }
+
+        .technique-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .technique-button {
+            padding: 15px;
+            border-radius: 8px;
+            background: #0b1728;
+            color: white;
+            border: 1px solid #31577d;
+            text-align: left;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .technique-button:hover:not(:disabled) {
+            border-color: #49baff;
+            background: #17304c;
+        }
+
+        .technique-button:disabled {
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .game-feedback {
+            display: none;
+            padding: 18px;
+            margin-top: 22px;
+            background: #080f20;
+            border: 1px solid #31577d;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .next-game-button {
+            display: none;
+            background: #1689df;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .game-result {
+            display: none;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .game-result h2 {
+            color: #49baff;
+            font-size: 30px;
+        }
+
+        .game-result a {
+            display: inline-block;
+            margin: 10px;
+            background: #1689df;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        @media(max-width:600px) {
+            .game-heading h1 {
+                font-size: 27px;
+            }
+
+            .challenge-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">🛡️ Cyber<span>Shield</span></div>
+
+    <nav>
+        <a href="../index.html" data-translate="home">Home</a>
+
+        <a href="dashboard.html" data-translate="dashboard">
+            Dashboard
+        </a>
+
+        <a href="quiz.html" data-translate="quiz">
+            Quiz
+        </a>
+
+        <button id="languageButton">ಕನ್ನಡ</button>
+    </nav>
+
+</header>
+
+
+<main class="game-container">
+
+    <section class="game-heading">
+
+        <p class="tagline" data-translate="tagline">
+            IDENTIFY THE MANIPULATION
+        </p>
+
+        <h1 data-translate="heading">
+            🎭 Be the Scammer
+        </h1>
+
+        <p data-translate="description">
+            Examine suspicious messages and discover the tricks
+            scammers use to manipulate people.
+        </p>
+
+    </section>
+
+
+    <section class="challenge-card">
+
+        <div id="challengeArea">
+
+            <p id="challengeProgress" class="tagline">
+                Challenge 1 of 5
+            </p>
+
+            <h2 id="challengeTitle"></h2>
+
+            <div class="fake-message" id="fakeMessage"></div>
+
+            <h3 id="techniqueHeading" data-translate="techniqueHeading">
+                Which manipulation technique do you notice?
+            </h3>
+
+            <div class="technique-list" id="techniqueList"></div>
+
+            <div class="game-feedback"
+                 id="gameFeedback"
+                 aria-live="polite">
+            </div>
+
+            <button class="next-game-button" id="nextGameButton">
+                Next Challenge →
+            </button>
+
+        </div>
+
+
+        <div class="game-result" id="gameResult">
+
+            <h2 id="resultHeading">
+                🎉 Activity Completed!
+            </h2>
+
+            <p id="gameScore"></p>
+
+            <p id="gameMessage"></p>
+
+            <a href="dashboard.html" data-translate="viewDashboard">
+                View Dashboard
+            </a>
+
+            <a href="#" id="restartGame">
+                Try Again
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-logo">🛡️ CyberShield</div>
+
+    <p data-translate="footerText">
+        Building a safer digital world, one click at a time.
+    </p>
+
+    <p class="copyright" data-translate="copyright">
+        © 2026 CyberShield. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script type="module" src="../modules/beScammer.js"></script>
+
+</body>
+</html>

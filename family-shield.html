@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield | Family Shield Drill</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .family-container {
+            padding: 45px 8%;
+            min-height: 80vh;
+            width: 100%;
+        }
+
+        .family-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .family-heading h1 {
+            font-size: 35px;
+            margin: 12px 0;
+        }
+
+        .family-heading p {
+            color: #afc0d5;
+            line-height: 1.7;
+        }
+
+        .family-card {
+            width: 100%;
+            max-width: 750px;
+            margin: auto;
+            padding: 28px;
+            background: #101e32;
+            border: 1px solid #31577d;
+            border-radius: 15px;
+        }
+
+        .family-card h2 {
+            color: #49baff;
+            margin-bottom: 18px;
+        }
+
+        .family-card label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #d5e3f2;
+        }
+
+        .family-card input {
+            width: 100%;
+            padding: 13px;
+            background: #080f20;
+            border: 1px solid #31577d;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .family-card input::placeholder {
+            color: #aabbd0;
+        }
+
+        .family-button {
+            width: 100%;
+            padding: 13px;
+            background: #1689df;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 18px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .family-button:hover {
+            background: #0872c1;
+        }
+
+        .family-question {
+            display: none;
+            margin-top: 25px;
+        }
+
+        .family-question h3 {
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .family-option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 12px 0;
+            text-align: left;
+            color: white;
+            background: #0b1728;
+            border: 1px solid #31577d;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .family-option:hover:not(:disabled) {
+            border-color: #49baff;
+        }
+
+        .family-option:disabled {
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        .family-option.correct-option {
+            border-color: #35c78a;
+            background: #12352e;
+        }
+
+        .family-feedback {
+            display: none;
+            padding: 18px;
+            margin-top: 20px;
+            background: #080f20;
+            border: 1px solid #31577d;
+            border-radius: 10px;
+            line-height: 1.8;
+        }
+
+        .family-feedback h3 {
+            margin-bottom: 12px;
+        }
+
+        .family-result {
+            display: none;
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .family-result h2 {
+            color: #49baff;
+        }
+
+        .family-score {
+            font-size: 48px;
+            font-weight: bold;
+            color: #49baff;
+            margin: 15px;
+        }
+
+        #languageButton {
+            background: #1689df;
+            color: white;
+            padding: 10px 17px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        #languageButton:hover {
+            background: #0872c1;
+        }
+
+        @media(max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .family-container {
+                padding: 35px 6%;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .family-heading h1 {
+                font-size: 27px;
+            }
+
+            .family-card {
+                padding: 20px;
+            }
+
+            .family-score {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            🛡️ Cyber<span>Shield</span>
+        </div>
+
+        <nav>
+            <a href="../index.html" data-translate="home">
+                Home
+            </a>
+
+            <a href="dashboard.html" data-translate="dashboard">
+                Dashboard
+            </a>
+
+            <a href="emergency-help.html" data-translate="emergency">
+                Emergency Help
+            </a>
+        </nav>
+
+        <button id="languageButton" type="button">
+            ಕನ್ನಡ
+        </button>
+
+    </header>
+
+
+    <!-- MAIN FAMILY SHIELD SECTION -->
+
+    <main class="family-container">
+
+        <!-- PAGE HEADING -->
+
+        <section class="family-heading">
+
+            <p class="tagline" data-translate="tagline">
+                LEARN AND STAY SAFE TOGETHER
+            </p>
+
+            <h1 data-translate="heading">
+                👨‍👩‍👧‍👦 Family Shield Drill
+            </h1>
+
+            <p data-translate="intro">
+                Practise cyber safety together.
+                Discuss each situation and choose the safest action.
+            </p>
+
+        </section>
+
+
+        <!-- FAMILY CHALLENGE CARD -->
+
+        <section class="family-card">
+
+
+            <!-- START SCREEN -->
+
+            <div id="familyStart">
+
+                <h2 data-translate="startTitle">
+                    Start Your Family Challenge
+                </h2>
+
+                <p
+                    style="color:#afc0d5; line-height:1.7;"
+                    data-translate="startDescription"
+                >
+                    Enter the name of the family member who is answering.
+                    Take turns answering the questions.
+                </p>
+
+                <label
+                    for="familyName"
+                    data-translate="nameLabel"
+                >
+                    Family Member Name
+                </label>
+
+                <input
+                    type="text"
+                    id="familyName"
+                    placeholder="Enter your name"
+                    maxlength="40"
+                >
+
+                <button
+                    class="family-button"
+                    id="startFamily"
+                    type="button"
+                    data-translate="startButton"
+                >
+                    Start Family Drill →
+                </button>
+
+            </div>
+
+
+            <!-- QUESTION SCREEN -->
+
+            <div class="family-question" id="familyQuestion">
+
+                <p class="tagline" id="familyProgress"></p>
+
+                <h2 id="familyMember"></h2>
+
+                <h3 id="familyQuestionText"></h3>
+
+                <div id="familyOptions"></div>
+
+                <div
+                    class="family-feedback"
+                    id="familyFeedback"
+                    aria-live="polite"
+                >
+                </div>
+
+                <button
+                    class="family-button"
+                    id="familyNext"
+                    type="button"
+                    style="display:none;"
+                >
+                    Next Question →
+                </button>
+
+            </div>
+
+
+            <!-- RESULT SCREEN -->
+
+            <div class="family-result" id="familyResult">
+
+                <h2 data-translate="resultTitle">
+                    🎉 Family Drill Completed!
+                </h2>
+
+                <div
+                    class="family-score"
+                    id="familyFinalScore"
+                >
+                </div>
+
+                <p id="familyFinalMessage"></p>
+
+                <button
+                    class="family-button"
+                    id="restartFamily"
+                    type="button"
+                    data-translate="restart"
+                >
+                    Try Again
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            🛡️ CyberShield
+        </div>
+
+        <p data-translate="footerText">
+            Building a safer digital world, one click at a time.
+        </p>
+
+        <p class="copyright" data-translate="copyright">
+            © 2026 CyberShield. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- FAMILY SHIELD JAVASCRIPT -->
+
+    <script type="module" src="../modules/familyDrill.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield | Scam Simulator</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .simulator {
+            padding: 45px 8%;
+            min-height: 80vh;
+        }
+
+        .sim-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .sim-heading h1 {
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .sim-heading p {
+            color: #afc0d5;
+            line-height: 1.7;
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .scenario-card {
+            background: #101e32;
+            border: 1px solid #31577d;
+            border-radius: 15px;
+            padding: 24px;
+        }
+
+        .scenario-card h2 {
+            color: #49baff;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .scenario-card p {
+            color: #afc0d5;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .scenario-card button,
+        .choice-button {
+            background: #1689df;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        .scenario-card button:hover,
+        .choice-button:hover {
+            background: #0872c1;
+        }
+
+        .choice-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .game-area {
+            display: none;
+            margin-top: 30px;
+            padding: 28px;
+            background: #101e32;
+            border: 1px solid #31577d;
+            border-radius: 15px;
+        }
+
+        .game-area h2 {
+            color: #49baff;
+            margin-bottom: 15px;
+        }
+
+        .game-area p {
+            color: #d5e3f2;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .choices {
+            display: grid;
+            gap: 12px;
+        }
+
+        .feedback {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            background: #0b1728;
+            border-radius: 10px;
+            border: 1px solid #31577d;
+            line-height: 1.8;
+        }
+
+        .back-button {
+            margin-top: 18px;
+            background: #263e5c;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media(max-width: 850px) {
+            .scenario-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sim-heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">🛡️ Cyber<span>Shield</span></div>
+
+    <nav>
+        <a href="../index.html" data-translate="home">Home</a>
+        <a href="dashboard.html" data-translate="dashboard">Dashboard</a>
+        <a href="threat-detection.html" data-translate="threat">Threat Detection</a>
+        <button id="languageButton">ಕನ್ನಡ</button>
+    </nav>
+
+</header>
+
+
+<main class="simulator">
+
+    <section class="sim-heading">
+
+        <p class="tagline" data-translate="tagline">
+            LEARN THROUGH REAL-LIFE SITUATIONS
+        </p>
+
+        <h1 data-translate="heading">
+            🎯 Interactive Scam Simulator
+        </h1>
+
+        <p data-translate="description">
+            Imagine you are facing an online scam.
+            Choose what you would do and learn from the consequences.
+        </p>
+
+    </section>
+
+
+    <div class="scenario-grid">
+
+        <div class="scenario-card">
+            <h2>🚨 Digital Arrest</h2>
+            <p data-translate="digitalDescription">
+                A caller claims to be a police officer and threatens you with arrest.
+            </p>
+            <button onclick="startScenario('digital')" data-translate="start">
+                Start Scenario
+            </button>
+        </div>
+
+        <div class="scenario-card">
+            <h2>📱 SIM Swap</h2>
+            <p data-translate="simDescription">
+                Your mobile network suddenly stops working and you receive suspicious account alerts.
+            </p>
+            <button onclick="startScenario('sim')" data-translate="start">
+                Start Scenario
+            </button>
+        </div>
+
+        <div class="scenario-card">
+            <h2>🖥️ Screen Sharing</h2>
+            <p data-translate="screenDescription">
+                A stranger asks you to share your phone screen to solve a banking problem.
+            </p>
+            <button onclick="startScenario('screen')" data-translate="start">
+                Start Scenario
+            </button>
+        </div>
+
+        <div class="scenario-card">
+            <h2>📦 APK Application</h2>
+            <p data-translate="apkDescription">
+                Someone sends an APK file claiming it is an important delivery application.
+            </p>
+            <button onclick="startScenario('apk')" data-translate="start">
+                Start Scenario
+            </button>
+        </div>
+
+        <div class="scenario-card">
+            <h2>💰 Investment Task</h2>
+            <p data-translate="investmentDescription">
+                A person promises high returns if you complete online tasks and deposit money.
+            </p>
+            <button onclick="startScenario('investment')" data-translate="start">
+                Start Scenario
+            </button>
+        </div>
+
+        <div class="scenario-card">
+            <h2>🎙️ Deepfake Voice</h2>
+            <p data-translate="deepfakeDescription">
+                You receive a voice call that sounds like a family member asking for urgent money.
+            </p>
+            <button onclick="startScenario('deepfake')" data-translate="start">
+                Start Scenario
+            </button>
+        </div>
+
+    </div>
+
+
+    <section class="game-area" id="gameArea">
+
+        <h2 id="scenarioTitle"></h2>
+
+        <p id="scenarioDescription"></p>
+
+        <h3 id="questionHeading" data-translate="question">
+            What would you do?
+        </h3>
+
+        <div class="choices" id="scenarioChoices"></div>
+
+        <div class="feedback" id="scenarioFeedback"
+             aria-live="polite"></div>
+
+        <button class="back-button" onclick="backToScenarios()"
+                data-translate="back">
+            Back to Scenarios
+        </button>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-logo">🛡️ CyberShield</div>
+
+    <p data-translate="footerText">
+        Building a safer digital world, one click at a time.
+    </p>
+
+    <p class="copyright" data-translate="copyright">
+        © 2026 CyberShield. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script type="module" src="../modules/scamScenarios.js"></script>
+
+</body>
+</html>

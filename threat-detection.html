@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield | Threat Detection</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .threat-container {
+            padding: 45px 8%;
+            min-height: 80vh;
+        }
+
+        .threat-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .threat-heading h1 {
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .threat-heading p {
+            color: #afc0d5;
+        }
+
+        .checker-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .checker-card {
+            background: #101e32;
+            border: 1px solid #31577d;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .checker-card h2 {
+            color: #49baff;
+            margin-bottom: 15px;
+        }
+
+        .checker-card p {
+            color: #afc0d5;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .checker-card textarea,
+        .checker-card input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #31577d;
+            background: #080f20;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .checker-card textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .checker-card button {
+            background: #1689df;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .checker-card button:hover {
+            background: #0872c1;
+        }
+
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #0b1728;
+            border: 1px solid #31577d;
+        }
+
+        .result-box h3 {
+            margin-bottom: 10px;
+        }
+
+        .result-box ul {
+            padding-left: 20px;
+            line-height: 1.8;
+            color: #d5e3f2;
+        }
+
+        .result-box p {
+            margin-top: 10px;
+        }
+
+        .safe-result {
+            border-color: #279b70;
+        }
+
+        .suspicious-result {
+            border-color: #e4a63c;
+        }
+
+        .fraud-result {
+            border-color: #e35d68;
+        }
+
+        .checker-note {
+            margin-top: 30px;
+            padding: 20px;
+            background: #10233b;
+            border-radius: 12px;
+            color: #afc0d5;
+            line-height: 1.8;
+        }
+
+        @media(max-width: 750px) {
+            .checker-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .threat-heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">
+        🛡️ Cyber<span>Shield</span>
+    </div>
+
+    <nav>
+        <a href="../index.html" data-translate="home">Home</a>
+        <a href="dashboard.html" data-translate="dashboard">Dashboard</a>
+        <a href="scam-simulator.html" data-translate="simulator">Simulator</a>
+
+        <button id="languageButton">ಕನ್ನಡ</button>
+    </nav>
+
+</header>
+
+
+<main class="threat-container">
+
+    <section class="threat-heading">
+
+        <p class="tagline" data-translate="tagline">
+            THINK BEFORE YOU CLICK
+        </p>
+
+        <h1 data-translate="heading">
+            🔍 Threat Detection Centre
+        </h1>
+
+        <p data-translate="description">
+            Check suspicious links, messages and QR-code content
+            before taking action.
+        </p>
+
+    </section>
+
+
+    <div class="checker-grid">
+
+        <!-- LINK CHECKER -->
+
+        <section class="checker-card">
+
+            <h2 data-translate="linkTitle">🔗 Link Checker</h2>
+
+            <p data-translate="linkDescription">
+                Paste a website URL to identify suspicious patterns.
+            </p>
+
+            <input
+                type="text"
+                id="linkInput"
+                placeholder="Example: https://example.com"
+                data-placeholder="linkPlaceholder"
+            >
+
+            <button id="checkLinkButton" data-translate="checkLink">
+                Check Link
+            </button>
+
+            <div id="linkResult" class="result-box"
+                 aria-live="polite"></div>
+
+        </section>
+
+
+        <!-- MESSAGE CHECKER -->
+
+        <section class="checker-card">
+
+            <h2 data-translate="messageTitle">💬 Message Checker</h2>
+
+            <p data-translate="messageDescription">
+                Paste an SMS, WhatsApp message or email.
+            </p>
+
+            <textarea
+                id="messageInput"
+                placeholder="Paste your suspicious message here..."
+                data-placeholder="messagePlaceholder"
+            ></textarea>
+
+            <button id="checkMessageButton" data-translate="analyseMessage">
+                Analyse Message
+            </button>
+
+            <div id="messageResult" class="result-box"
+                 aria-live="polite"></div>
+
+        </section>
+
+
+        <!-- QR CODE CHECKER -->
+
+        <section class="checker-card">
+
+            <h2 data-translate="qrTitle">📱 QR Code Checker</h2>
+
+            <p data-translate="qrDescription">
+                Paste the URL or text decoded from a QR code.
+                Do not enter passwords or private information.
+            </p>
+
+            <textarea
+                id="qrInput"
+                placeholder="Paste decoded QR-code URL or text here..."
+                data-placeholder="qrPlaceholder"
+            ></textarea>
+
+            <button id="checkQRButton" data-translate="checkQR">
+                Check QR Content
+            </button>
+
+            <div id="qrResult" class="result-box"
+                 aria-live="polite"></div>
+
+        </section>
+
+
+        <!-- SAFETY TIPS -->
+
+        <section class="checker-card">
+
+            <h2 data-translate="safetyTitle">
+                🛡️ Quick Safety Tips
+            </h2>
+
+            <p data-translate="remember">
+                Remember these important rules:
+            </p>
+
+            <ul>
+                <li data-translate="tip1">Never share your OTP or UPI PIN.</li>
+                <li data-translate="tip2">Do not open unknown links.</li>
+                <li data-translate="tip3">Never install APK files sent by strangers.</li>
+                <li data-translate="tip4">Verify payment requests independently.</li>
+                <li data-translate="tip5">Do not scan unknown QR codes without checking.</li>
+            </ul>
+
+        </section>
+
+    </div>
+
+
+    <section class="checker-note">
+
+        <h3 data-translate="importantTitle">
+            ⚠️ Important Information
+        </h3>
+
+        <p data-translate="importantDescription">
+            CyberShield uses educational pattern-based checks.
+            It cannot guarantee that a website, message or QR code
+            is safe or fraudulent. Always verify suspicious requests
+            through official sources.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-logo">🛡️ CyberShield</div>
+
+    <p data-translate="footerText">
+        Building a safer digital world, one click at a time.
+    </p>
+
+    <p class="copyright" data-translate="copyright">
+        © 2026 CyberShield. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script type="module" src="../modules/threatAnalysis.js"></script>
+
+</body>
+</html>

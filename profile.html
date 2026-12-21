@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield | My Profile</title>
+
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .profile-container {
+            padding: 45px 8%;
+            min-height: 80vh;
+        }
+
+        .profile-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .profile-heading h1 {
+            font-size: 35px;
+            margin: 12px 0;
+        }
+
+        .profile-heading p {
+            color: #afc0d5;
+            line-height: 1.7;
+        }
+
+        .profile-card {
+            max-width: 850px;
+            margin: auto;
+            padding: 30px;
+            background: #101e32;
+            border: 1px solid #31577d;
+            border-radius: 15px;
+        }
+
+        .profile-top {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #173f70;
+            border: 2px solid #49baff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto auto 15px;
+            font-size: 42px;
+        }
+
+        .profile-top h2 {
+            color: #49baff;
+            margin-bottom: 8px;
+        }
+
+        .profile-top p {
+            color: #afc0d5;
+        }
+
+        .profile-form {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .profile-form label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #d5e3f2;
+        }
+
+        .profile-form input {
+            width: 100%;
+            padding: 13px;
+            background: #080f20;
+            border: 1px solid #31577d;
+            border-radius: 8px;
+            color: white;
+        }
+
+        .profile-button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            background: #1689df;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .profile-button:hover {
+            background: #0872c1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 35px;
+        }
+
+        .stat-box {
+            padding: 22px;
+            background: #0b1728;
+            border: 1px solid #31577d;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            color: #afc0d5;
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #49baff;
+        }
+
+        .profile-section-title {
+            color: #49baff;
+            margin: 35px 0 18px;
+        }
+
+        .profile-progress {
+            height: 12px;
+            background: #263e5c;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .profile-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #1689df;
+            transition: width 0.4s;
+        }
+
+        .weak-item {
+            padding: 15px;
+            margin-bottom: 12px;
+            background: #0b1728;
+            border: 1px solid #31577d;
+            border-radius: 8px;
+            line-height: 1.7;
+        }
+
+        .weak-item p {
+            color: #afc0d5;
+            margin-top: 5px;
+        }
+
+        .profile-message {
+            color: #afc0d5;
+            line-height: 1.7;
+        }
+
+        #languageButton {
+            background: #1689df;
+            color: white;
+            padding: 10px 17px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @media(max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .profile-container {
+                padding: 35px 6%;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .profile-heading h1 {
+                font-size: 27px;
+            }
+
+            .profile-card {
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <div class="logo">🛡️ Cyber<span>Shield</span></div>
+
+    <nav>
+        <a href="../index.html" data-translate="home">Home</a>
+        <a href="dashboard.html" data-translate="dashboard">Dashboard</a>
+        <a href="family-shield.html" data-translate="family">Family Shield</a>
+        <a href="emergency-help.html" data-translate="emergency">Emergency Help</a>
+        <a href="profile.html" data-translate="profile">Profile</a>
+    </nav>
+
+    <button id="languageButton" type="button">ಕನ್ನಡ</button>
+
+</header>
+
+
+<main class="profile-container">
+
+    <section class="profile-heading">
+
+        <p class="tagline" data-translate="tagline">
+            YOUR CYBER SAFETY JOURNEY
+        </p>
+
+        <h1 data-translate="heading">My Profile</h1>
+
+        <p data-translate="intro">
+            View your personal details and cyber safety learning progress.
+        </p>
+
+    </section>
+
+
+    <section class="profile-card">
+
+        <div class="profile-top">
+
+            <div class="profile-avatar">👤</div>
+
+            <h2 id="displayName">Your Name</h2>
+
+            <p data-translate="member">CyberShield Member</p>
+
+        </div>
+
+
+        <!-- PROFILE FORM -->
+
+        <div class="profile-form">
+
+            <label for="profileName" data-translate="nameLabel">
+                Enter Your Name
+            </label>
+
+            <input
+                type="text"
+                id="profileName"
+                maxlength="40"
+                placeholder="Enter your name"
+            >
+
+            <button
+                class="profile-button"
+                id="saveProfile"
+                type="button"
+                data-translate="save"
+            >
+                Save Profile
+            </button>
+
+            <p
+                id="saveMessage"
+                class="profile-message"
+                style="margin-top:12px;"
+                aria-live="polite"
+            ></p>
+
+        </div>
+
+
+        <!-- PROGRESS STATISTICS -->
+
+        <h2 class="profile-section-title" data-translate="statistics">
+            Your Learning Statistics
+        </h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-box">
+
+                <h3 data-translate="safetyScore">
+                    Cyber Safety Score
+                </h3>
+
+                <div class="stat-number">
+                    <span id="safetyScore">0</span>%
+                </div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <h3 data-translate="totalQuestions">
+                    Total Questions Answered
+                </h3>
+
+                <div class="stat-number" id="quizCount">0</div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <h3 data-translate="correctAnswers">
+                    Correct Answers
+                </h3>
+
+                <div class="stat-number" id="correctCount">0</div>
+
+            </div>
+
+
+            <div class="stat-box">
+
+                <h3 data-translate="simulator">
+                    Scam Simulator Activities
+                </h3>
+
+                <div class="stat-number" id="scenarioCount">0</div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PROGRESS BAR -->
+
+        <h2 class="profile-section-title" data-translate="progress">
+            Your Progress
+        </h2>
+
+        <p class="profile-message" id="progressMessage">
+            Start learning to track your progress.
+        </p>
+
+        <div class="profile-progress">
+
+            <div
+                class="profile-progress-fill"
+                id="profileProgressFill"
+            ></div>
+
+        </div>
+
+
+        <!-- WEAK SPOTS -->
+
+        <h2 class="profile-section-title" data-translate="weakSpots">
+            Your Weak-Spot Profile
+        </h2>
+
+        <div id="weakSpotList">
+
+            <p class="profile-message">
+                Complete learning activities to discover your weak spots.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-logo">🛡️ CyberShield</div>
+
+    <p data-translate="footer">
+        Building a safer digital world, one click at a time.
+    </p>
+
+    <p class="copyright">
+        © 2026 CyberShield. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script type="module">
+
+import {
+    calculateSafetyScore
+} from "../modules/scoring.js";
+
+
+const translations = {
+
+    en: {
+        home: "Home",
+        dashboard: "Dashboard",
+        family: "Family Shield",
+        emergency: "Emergency Help",
+        tagline: "YOUR CYBER SAFETY JOURNEY",
+        heading: "My Profile",
+        intro: "View your personal details and cyber safety learning progress.",
+        member: "CyberShield Member",
+        nameLabel: "Enter Your Name",
+        save: "Save Profile",
+        saved: "Profile saved successfully!",
+        statistics: "Your Learning Statistics",
+        safetyScore: "Cyber Safety Score",
+        totalQuestions: "Total Questions Answered",
+        correctAnswers: "Correct Answers",
+        simulator: "Scam Simulator Activities",
+        progress: "Your Progress",
+        start: "Start learning to track your progress.",
+        weakSpots: "Your Weak-Spot Profile",
+        empty: "Complete learning activities to discover your weak spots.",
+        correct: "Correct",
+        incorrect: "Incorrect",
+        accuracy: "Accuracy",
+        practice: "Needs more practice",
+        good: "Good progress",
+        footer: "Building a safer digital world, one click at a time."
+    },
+
+    kn: {
+        home: "ಮುಖಪುಟ",
+        dashboard: "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+        family: "ಕುಟುಂಬ ಸುರಕ್ಷತೆ",
+        emergency: "ತುರ್ತು ಸಹಾಯ",
+        tagline: "ನಿಮ್ಮ ಸೈಬರ್ ಸುರಕ್ಷತಾ ಪ್ರಯಾಣ",
+        heading: "ನನ್ನ ಪ್ರೊಫೈಲ್",
+        intro: "ನಿಮ್ಮ ವೈಯಕ್ತಿಕ ವಿವರಗಳು ಮತ್ತು ಸೈಬರ್ ಸುರಕ್ಷತಾ ಕಲಿಕೆಯ ಪ್ರಗತಿಯನ್ನು ವೀಕ್ಷಿಸಿ.",
+        member: "ಸೈಬರ್‌ಶೀಲ್ಡ್ ಸದಸ್ಯರು",
+        nameLabel: "ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+        save: "ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ",
+        saved: "ಪ್ರೊಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ!",
+        statistics: "ನಿಮ್ಮ ಕಲಿಕೆಯ ಅಂಕಿಅಂಶಗಳು",
+        safetyScore: "ಸೈಬರ್ ಸುರಕ್ಷತಾ ಅಂಕ",
+        totalQuestions: "ಉತ್ತರಿಸಿದ ಒಟ್ಟು ಪ್ರಶ್ನೆಗಳು",
+        correctAnswers: "ಸರಿಯಾದ ಉತ್ತರಗಳು",
+        simulator: "ವಂಚನೆ ಸಿಮ್ಯುಲೇಟರ್ ಚಟುವಟಿಕೆಗಳು",
+        progress: "ನಿಮ್ಮ ಪ್ರಗತಿ",
+        start: "ನಿಮ್ಮ ಪ್ರಗತಿಯನ್ನು ತಿಳಿಯಲು ಕಲಿಕೆಯನ್ನು ಪ್ರಾರಂಭಿಸಿ.",
+        weakSpots: "ನಿಮ್ಮ ದುರ್ಬಲ ವಿಷಯಗಳು",
+        empty: "ದುರ್ಬಲ ವಿಷಯಗಳನ್ನು ತಿಳಿಯಲು ಕಲಿಕಾ ಚಟುವಟಿಕೆಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ.",
+        correct: "ಸರಿಯಾದ ಉತ್ತರಗಳು",
+        incorrect: "ತಪ್ಪಾದ ಉತ್ತರಗಳು",
+        accuracy: "ನಿಖರತೆ",
+        practice: "ಇನ್ನಷ್ಟು ಅಭ್ಯಾಸ ಅಗತ್ಯವಿದೆ",
+        good: "ಉತ್ತಮ ಪ್ರಗತಿ",
+        footer: "ಪ್ರತಿ ಕ್ಲಿಕ್‌ನೊಂದಿಗೆ ಸುರಕ್ಷಿತ ಡಿಜಿಟಲ್ ಜಗತ್ತನ್ನು ನಿರ್ಮಿಸೋಣ."
+    }
+
+};
+
+
+let language = localStorage.getItem("cyberShieldLanguage") || "en";
+
+
+function applyLanguage() {
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-translate]").forEach(element => {
+
+        const key = element.dataset.translate;
+
+        if (translations[language][key]) {
+            element.textContent = translations[language][key];
+        }
+
+    });
+
+    document.getElementById("languageButton").textContent =
+        language === "en" ? "ಕನ್ನಡ" : "English";
+
+    document.getElementById("profileName").placeholder =
+        language === "en" ? "Enter your name" : "ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ";
+
+    displayProfile();
+
+}
+
+
+document.getElementById("languageButton").addEventListener("click", () => {
+
+    language = language === "en" ? "kn" : "en";
+
+    localStorage.setItem("cyberShieldLanguage", language);
+
+    applyLanguage();
+
+});
+
+
+function loadProfileName() {
+
+    const savedName = localStorage.getItem("cyberShieldProfileName") || "";
+
+    document.getElementById("profileName").value = savedName;
+
+    document.getElementById("displayName").textContent =
+        savedName || (language === "en" ? "Your Name" : "ನಿಮ್ಮ ಹೆಸರು");
+
+}
+
+
+document.getElementById("saveProfile").addEventListener("click", () => {
+
+    const name = document.getElementById("profileName").value.trim();
+
+    if (!name) {
+
+        alert(
+            language === "en"
+                ? "Please enter your name."
+                : "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ."
+        );
+
+        return;
+
+    }
+
+    localStorage.setItem("cyberShieldProfileName", name);
+
+    document.getElementById("displayName").textContent = name;
+
+    document.getElementById("saveMessage").textContent =
+        translations[language].saved;
+
+});
+
+
+function displayProfile() {
+
+    const progress = JSON.parse(
+        localStorage.getItem("cyberShieldProgress") || "{}"
+    );
+
+    const score = calculateSafetyScore();
+
+    document.getElementById("safetyScore").textContent = score;
+
+    document.getElementById("quizCount").textContent =
+        progress.totalQuestions || 0;
+
+    document.getElementById("correctCount").textContent =
+        progress.correctCount || 0;
+
+    document.getElementById("scenarioCount").textContent =
+        progress.scenarioCount || 0;
+
+    document.getElementById("profileProgressFill").style.width =
+        score + "%";
+
+    document.getElementById("progressMessage").textContent =
+        (progress.totalQuestions || 0) === 0
+            ? translations[language].start
+            : `${score}% ${language === "en" ? "Cyber Safety Score achieved." : "ಸೈಬರ್ ಸುರಕ್ಷತಾ ಅಂಕ ಗಳಿಸಲಾಗಿದೆ."}`;
+
+    displayWeakSpots(progress);
+
+}
+
+
+function displayWeakSpots(progress) {
+
+    const container = document.getElementById("weakSpotList");
+
+    const topics = progress.topics || {};
+
+    const topicNames = Object.keys(topics);
+
+    container.innerHTML = "";
+
+    if (topicNames.length === 0) {
+
+        container.textContent = translations[language].empty;
+
+        return;
+
+    }
+
+    topicNames.sort((a, b) =>
+        (topics[b].wrong || 0) - (topics[a].wrong || 0)
+    );
+
+    topicNames.forEach(topic => {
+
+        const correct = topics[topic].correct || 0;
+        const wrong = topics[topic].wrong || 0;
+        const total = correct + wrong;
+
+        const accuracy = total
+            ? Math.round((correct / total) * 100)
+            : 0;
+
+        const item = document.createElement("div");
+        item.className = "weak-item";
+
+        const title = document.createElement("strong");
+        title.textContent = topic;
+
+        const details = document.createElement("p");
+        details.textContent =
+            `${translations[language].correct}: ${correct} | ${translations[language].incorrect}: ${wrong}`;
+
+        const accuracyText = document.createElement("p");
+        accuracyText.textContent =
+            `${translations[language].accuracy}: ${accuracy}%`;
+
+        const bar = document.createElement("div");
+        bar.className = "profile-progress";
+
+        const fill = document.createElement("div");
+        fill.className = "profile-progress-fill";
+        fill.style.width = accuracy + "%";
+
+        bar.appendChild(fill);
+
+        const feedback = document.createElement("p");
+        feedback.textContent =
+            accuracy < 60
+                ? "⚠️ " + translations[language].practice
+                : "✓ " + translations[language].good;
+
+        item.appendChild(title);
+        item.appendChild(details);
+        item.appendChild(accuracyText);
+        item.appendChild(bar);
+        item.appendChild(feedback);
+
+        container.appendChild(item);
+
+    });
+
+}
+
+
+loadProfileName();
+applyLanguage();
+
+</script>
+
+</body>
+</html>
